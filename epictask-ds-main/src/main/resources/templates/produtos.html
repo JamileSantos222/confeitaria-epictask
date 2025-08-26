@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" data-theme="cupcake">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Produtos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.0.0/dist/full.css" rel="stylesheet" />
+</head>
+<body class="p-6">
+
+    <h1 class="text-3xl font-bold text-pink-600 mb-6 text-center" th:text="${titulo}"></h1>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+        <div th:each="produto : ${produtos}" class="card bg-base-100 shadow-xl p-4">
+            <h2 class="text-xl font-semibold mb-2" th:text="${produto.nome}"></h2>
+            <p class="text-gray-700 mb-2" th:text="${produto.descricao}"></p>
+            <p class="font-bold text-pink-600" th:text="'R$ ' + ${produto.preco}"></p>
+        </div>
+    </div>
+
+    <div class="mt-6 text-center">
+        <a href="/" class="btn btn-secondary">Voltar</a>
+    </div>
+
+</body>
+</html>
