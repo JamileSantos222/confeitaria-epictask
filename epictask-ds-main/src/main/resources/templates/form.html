@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Produto</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-10 bg-pink-100">
+
+    <div class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow-lg border border-pink-300">
+        <h1 class="text-3xl font-bold mb-6 text-center text-pink-600">Cadastro de Produto</h1>
+        
+        <form th:action="@{/produtos/salvar}" method="post" th:object="${produto}" class="space-y-4">
+            <div>
+                <label class="label text-pink-600">Nome:</label>
+                <input type="text" th:field="*{nome}" class="input input-bordered w-full border-pink-300 focus:border-pink-500" placeholder="Nome do produto" required>
+            </div>
+
+            <div>
+                <label class="label text-pink-600">Descrição:</label>
+                <textarea th:field="*{descricao}" class="textarea textarea-bordered w-full border-pink-300 focus:border-pink-500" placeholder="Descrição" required></textarea>
+            </div>
+
+            <div>
+                <label class="label text-pink-600">Preço:</label>
+                <input type="number" th:field="*{preco}" step="0.01" class="input input-bordered w-full border-pink-300 focus:border-pink-500" placeholder="Preço" required>
+            </div>
+
+            <div class="flex justify-between">
+                <button type="submit" class="btn bg-pink-500 hover:bg-pink-600 text-white border-none">Salvar</button>
+                <a href="/" class="btn btn-outline border-pink-500 text-pink-600 hover:bg-pink-100">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
